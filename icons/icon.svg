@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-prompt">
+<style>
+/* Light Theme */
+.icon-primary {
+    stroke: #252525;
+}
+.icon-accent {
+    stroke: #2563eb;
+}
+
+/* Dark Theme */
+@media (prefers-color-scheme: dark) {
+    .icon-primary {
+        stroke: #f5f5f5;
+    }
+    .icon-accent {
+        stroke: #60a5fa;
+    }
+}
+</style>
+<path class="icon-primary" d="M5 7l5 5l-5 5" />
+<path class="icon-accent" d="M13 17l6 0" />
+</svg>

@@ -1,0 +1,5 @@
+let floatId=null;
+async function floating(){if(floatId){let w=await browser.windows.get(floatId).catch(()=>null);if(w){await browser.windows.update(floatId,{focused:true});return;}}let src=await browser.windows.getLastFocused();let s=await getSettings(),width=Math.max(420,Math.min(1000,s.windowWidth)),height=Math.max(280,Math.min(800,s.windowHeight));let w=await browser.windows.create({type:'popup',url:browser.runtime.getURL('palette.html?floating=1&source='+src.id),width,height,left:Math.max(0,Math.round(src.left+(src.width-width)/2)),top:Math.max(0,Math.round(src.top+(src.height-height)/3)),focused:true});floatId=w.id;}
+browser.windows.onRemoved.addListener(id=>{if(id===floatId)floatId=null;});
+browser.commands.onCommand.addListener(async command=>{if(command!=='open-quick-commands')return;let s=await getSettings();if(s.windowMode==='floating')return floating();return browser.browserAction.openPopup();});
+browser.runtime.onMessage.addListener(msg=>{if(msg?.type==='floating')return floating();});
